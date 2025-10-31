@@ -1,0 +1,505 @@
+Git — full, ceremonial walkthrough for Windows (PowerShell) with every command and sample code
+A measured, traditional guide — step-by-step, explicit, and ready to copy-paste into your terminal. I keep a humble, corporate cadence: clear objectives, exact commands, and sample project code you can drop into files. Use PowerShell (Windows). Replace placeholders (like YOUR_GITHUB_USERNAME, REPO_NAME, REPO_URL) with your actual values.
+________________________________________
+Notes before we begin (housekeeping)
+1.	Open Windows PowerShell (press Windows, type powershell, Enter).
+2.	Ensure Git is installed:
+3.	git --version
+If not installed, download and install Git for Windows from git-scm.com.
+4.	(Optional but recommended) Install GitHub CLI (gh) for creating PRs from terminal:
+5.	gh --version
+If absent and you want to use it, install from cli.github.com. Otherwise I'll show the web UI steps for PRs.
+6.	Create a GitHub repo on the website first for any tasks that require pushing to GitHub (or create via gh repo create if you have it). I’ll show both methods where relevant.
+________________________________________
+Common folder & file conventions used in examples
+For each demo project we’ll create a small static website (HTML + CSS + images) and a README.
+Example project structure (fruits & vegetables):
+demo-fruits-veg/
+├─ index.html
+├─ styles.css
+├─ data/
+│  ├─ fruits.csv
+│  └─ images/
+│     ├─ apple.jpg
+│     └─ potato.jpg
+└─ README.md
+________________________________________
+16 / 19 — Create a local repo (Fruits & Vegetables) & demonstrate branch workflow
+Objective: Create repo, create vegetables branch, add files, commit, push to GitHub.
+Commands (PowerShell) — start here
+# 1. Create project folder and enter it
+mkdir C:\dev\demo-fruits-veg
+cd C:\dev\demo-fruits-veg
+
+# 2. Initialize git repository
+git init
+
+# 3. Create basic files (index.html, styles.css, README)
+ni index.html -Value "<!doctype html><html><head><meta charset='utf-8'><title>Fruits & Veg</title><link rel='stylesheet' href='styles.css'></head><body><h1>Fruits & Vegetables Inventory</h1></body></html>"
+ni styles.css -Value "body { font-family: Arial, sans-serif; padding: 20px; }"
+ni README.md -Value "# Demo Fruits & Vegetables App`nThis repo lists produce with quantity, price, and photos."
+
+# 4. Create data folders and placeholder images (you can replace images later)
+mkdir data
+mkdir data\images
+# Create placeholder text files to represent images (or copy real images into data\images)
+ni data\images\apple.jpg -Value ""  # (replace with an actual image file later)
+ni data\images\potato.jpg -Value ""
+
+# 5. Create a sample CSV (optional)
+ni data\fruits.csv -Value "name,category,quantity,price,image`nApple,fruit,50,40,data/images/apple.jpg`nPotato,vegetable,100,20,data/images/potato.jpg"
+
+# 6. Create a starting HTML with a simple table (overwrite index.html content)
+Set-Content index.html @"
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <title>Fruits & Vegetables Inventory</title>
+  <link rel='stylesheet' href='styles.css'>
+</head>
+<body>
+  <h1>Fruits & Vegetables Inventory</h1>
+  <table border='1' cellpadding='6' cellspacing='0'>
+    <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Price (₹)</th><th>Photo</th></tr></thead>
+    <tbody>
+      <tr><td>Apple</td><td>Fruit</td><td>50</td><td>40</td><td><img src='data/images/apple.jpg' alt='apple' width='80'></td></tr>
+      <tr><td>Potato</td><td>Vegetable</td><td>100</td><td>20</td><td><img src='data/images/potato.jpg' alt='potato' width='80'></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
+"@
+
+# 7. Stage and commit initial files on main branch
+git add .
+git commit -m "chore: initial project scaffold - fruits & vegetables demo"
+
+# 8. Create a new branch for adding vegetables
+git checkout -b vegetables
+# (Now you're on branch 'vegetables')
+Add files on vegetables branch and commit
+# Suppose we add more vegetable entries and an images folder update
+# Edit index.html: we will append a vegetable row (here we simply replace the file)
+Set-Content index.html @"
+<!doctype html>
+<html>
+<head><meta charset='utf-8'><title>Fruits & Vegetables Inventory</title><link rel='stylesheet' href='styles.css'></head>
+<body>
+  <h1>Fruits & Vegetables Inventory</h1>
+  <table border='1' cellpadding='6' cellspacing='0'>
+    <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Price (₹)</th><th>Photo</th></tr></thead>
+    <tbody>
+      <tr><td>Apple</td><td>Fruit</td><td>50</td><td>40</td><td><img src='data/images/apple.jpg' alt='apple' width='80'></td></tr>
+      <tr><td>Potato</td><td>Vegetable</td><td>100</td><td>20</td><td><img src='data/images/potato.jpg' alt='potato' width='80'></td></tr>
+      <tr><td>Tomato</td><td>Vegetable</td><td>80</td><td>30</td><td><img src='data/images/tomato.jpg' alt='tomato' width='80'></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
+"@
+
+# Add a placeholder image into data/images (replace with real png/jpg file later)
+ni data\images\tomato.jpg -Value ""
+
+# Stage, commit on vegetables branch
+git add index.html data/images/tomato.jpg
+git commit -m "feat: add tomato as vegetable entry"
+
+# 9. Push branch to GitHub (first, add remote origin — replace with your repo URL)
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/demo-fruits-veg.git
+git push -u origin vegetables
+Merge back to main (via Pull Request recommended)
+•	Preferred: create a Pull Request (PR) on GitHub web UI:
+1.	Go to https://github.com/YOUR_GITHUB_USERNAME/demo-fruits-veg.
+2.	You will see a banner to compare & create PR from vegetables to main. Click Compare & pull request → add description → Create pull request.
+3.	Then Merge pull request → Confirm merge.
+•	Or merge locally and push:
+# Switch to main and merge vegetables locally (only if you want to bypass PR)
+git checkout main
+git merge vegetables
+git push origin main
+________________________________________
+17 — Books demo: clone repo, change files, create PR from fiction-books into main
+Assume remote repo exists: https://github.com/YOUR_GITHUB_USERNAME/demo-books.git
+Clone repo (PowerShell)
+cd C:\dev
+git clone https://github.com/YOUR_GITHUB_USERNAME/demo-books.git
+cd demo-books
+Create fiction-books branch, make changes, push
+# Create and switch
+git checkout -b fiction-books
+
+# Make a change: add a fiction book to books.html (or index.html)
+# Example: append a row to index.html - here we assume index.html exists
+# We'll safely add a file example_books.html to show changes:
+ni books.html -Value "<!doctype html><html><head><meta charset='utf-8'><title>Books Inventory</title></head><body><h1>Books Inventory</h1><table border='1'><tr><th>Title</th><th>Qty</th><th>Price</th><th>Photo</th></tr><tr><td>The Great Gatsby</td><td>10</td><td>250</td><td><img src='images/gatsby.jpg' width='80'></td></tr></table></body></html>"
+
+# Add a placeholder image
+mkdir images
+ni images\gatsby.jpg -Value ""
+
+# Stage and commit
+git add books.html images/gatsby.jpg
+git commit -m "feat: add fiction book 'The Great Gatsby'"
+
+# Push branch up
+git push -u origin fiction-books
+Create Pull Request (two options)
+A. Using GitHub Web UI (recommended)
+1.	Navigate to your repo page on GitHub.
+2.	Click Compare & pull request for fiction-books branch.
+3.	Fill PR title & description: e.g., "Add fiction book — The Great Gatsby".
+4.	Click Create pull request → then Merge pull request after review.
+B. Using GitHub CLI (if installed)
+gh auth login        # follow interactive prompts first time
+gh pr create --base main --head YOUR_GITHUB_USERNAME:fiction-books --title "Add fiction book" --body "Adds The Great Gatsby to books inventory"
+# To merge via gh:
+gh pr merge --auto   # or gh pr merge <pr-number> --merge
+Commit everything on GitHub
+After merging PR, your main branch on GitHub will include the changes. You can fetch & pull locally:
+git checkout main
+git pull origin main
+________________________________________
+18 — Electronics demo: clone, add inventory total page, PR from total-inventory
+Clone and branch
+cd C:\dev
+git clone https://github.com/YOUR_GITHUB_USERNAME/demo-electronics.git
+cd demo-electronics
+
+git checkout -b total-inventory
+Add an inventory page that displays total inventory value (simple static JS)
+Create inventory.html and a small JS script to compute total.
+inventory.html
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Electronics Inventory</title>
+  <style>
+    body{font-family:Arial;padding:20px}
+    table{border-collapse:collapse}
+    td,th{border:1px solid #666;padding:6px}
+  </style>
+</head>
+<body>
+  <h1>Electronics Inventory</h1>
+  <table id="tbl">
+    <thead><tr><th>Item</th><th>Quantity</th><th>Price (₹)</th></tr></thead>
+    <tbody>
+      <tr><td>Mobile</td><td class="qty">10</td><td class="price">15000</td></tr>
+      <tr><td>Laptop</td><td class="qty">5</td><td class="price">45000</td></tr>
+      <tr><td>Headphones</td><td class="qty">20</td><td class="price">2000</td></tr>
+    </tbody>
+  </table>
+  <h2>Total Inventory Value: ₹<span id="total">0</span></h2>
+
+  <script>
+    (function(){
+      const rows = document.querySelectorAll('#tbl tbody tr');
+      let total = 0;
+      rows.forEach(r => {
+        const qty = Number(r.querySelector('.qty').textContent);
+        const price = Number(r.querySelector('.price').textContent);
+        total += qty * price;
+      });
+      document.getElementById('total').textContent = total.toLocaleString();
+    })();
+  </script>
+</body>
+</html>
+Commands to add and push:
+Set-Content inventory.html -Value (Get-Content -Raw inventory.html)  # if created via editor, else create file via Set-Content as above
+git add inventory.html
+git commit -m "feat: add inventory page to compute total value"
+git push -u origin total-inventory
+Create PR to merge total-inventory → main
+Follow same PR steps as in section 17 (web UI or gh).
+________________________________________
+20 — Generic: clone repo, make changes, create PR from mandi into main, push commits
+This is a template for any repo:
+Commands
+cd C:\dev
+git clone https://github.com/YOUR_GITHUB_USERNAME/REPO_NAME.git
+cd REPO_NAME
+
+# Create mandi branch
+git checkout -b mandi
+
+# Make your edits (example: modify index.html)
+# Example edit: append a comment or add a new section
+Add-Content index.html "`n<!-- Update from mandi branch: added mandi data -->"
+
+# Stage & commit
+git add index.html
+git commit -m "feat(mandi): update index with mandi data"
+
+# Push branch to GitHub
+git push -u origin mandi
+
+# Create PR via web UI or via gh:
+# gh pr create --base main --head YOUR_GITHUB_USERNAME:mandi --title "Add mandi changes" --body "This PR adds mandi specific updates"
+After PR merge, finalize:
+git checkout main
+git pull origin main
+________________________________________
+Extra: Full example code files (copy-paste ready)
+index.html (fruits example — full)
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Fruits & Vegetables Inventory</title>
+  <style>
+    body{font-family: Arial, sans-serif;padding:20px}
+    table{border-collapse:collapse;width:100%}
+    th,td{border:1px solid #ccc;padding:8px;text-align:left}
+    img{max-width:100px;height:auto}
+  </style>
+</head>
+<body>
+  <h1>Fruits & Vegetables Inventory (Demo)</h1>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Category</th><th>Quantity</th><th>Price (₹)</th><th>Photo</th></tr>
+    </thead>
+    <tbody id="rows">
+      <tr><td>Apple</td><td>Fruit</td><td>50</td><td>40</td><td><img src="data/images/apple.jpg" alt="apple"></td></tr>
+      <tr><td>Potato</td><td>Vegetable</td><td>100</td><td>20</td><td><img src="data/images/potato.jpg" alt="potato"></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
+________________________________________
+Helpful Git commands cheat-sheet (Windows PowerShell)
+# Basic flow
+git init                     # initialize repo
+git status                   # check status
+git add .                    # stage all changes
+git commit -m "message"      # commit staged changes
+git branch -M main           # rename current branch to main (optional)
+git checkout -b new-branch   # create and switch to new-branch
+git checkout main            # switch back to main
+git merge feature-branch     # merge branch into current
+git remote add origin https://github.com/USER/REPO.git
+git push -u origin branch    # push branch and set upstream
+git clone https://...        # clone remote repo
+git pull origin main         # pull latest main
+git fetch origin             # fetch remote changes
+git reset --hard <commit>    # reset (use with care)
+________________________________________
+Final notes — workflow etiquette & corporate polish
+•	Use feature branches (vegetables, fiction-books, total-inventory, mandi) — one purpose per branch.
+•	Keep commits atomic and message them like: feat: add tomato entry or fix: correct pricing for apple. This is semantic and professional.
+•	Always git pull before starting new work to avoid needless conflicts.
+•	Use .gitignore for images or node_modules when appropriate:
+•	# sample .gitignore
+•	node_modules/
+•	*.log
+•	*.tmp
+•	*.psd
+________________________________________
+If you wish, I will now:
+•	produce a print-ready checklist with every command in single column format; or
+•	generate complete starter repositories for each project as ZIP contents (HTML + images placeholders) you can download.
+Say which you prefer and I will deliver it — promptly and precisely, with the humility of a craftsman and the rigor of corporate governance.
+You said:
+give all the commands....ech and every with proper syntex and examplee
+ChatGPT said:
+Splendid. Let us now, in a spirit of discipline and corporate precision, embark on a complete compendium of Git commands for Windows, enriched with syntax, definition, and practical examples — every single step from creation to collaboration.
+This guide is written for PowerShell (Windows Terminal) users, suitable for your engineering coursework, viva, and professional development.
+________________________________________
+🌿 GIT FULL COMMAND MANUAL — COMPLETE WITH SYNTAX & EXAMPLES
+(For Windows PowerShell / CMD)
+________________________________________
+🧭 1. INITIAL SETUP — Global Configuration
+These commands are used once per system after installing Git.
+Command	Syntax	Example	Description
+git --version	git --version	git --version	Check installed Git version.
+git config --global user.name "Your Name"	git config --global user.name "Aryan"	git config --global user.name "Aryan"	Sets your Git username globally (appears on commits).
+git config --global user.email "you@example.com"	git config --global user.email "aryan@example.com"	git config --global user.email "aryan@example.com"	Sets your email address for commits.
+git config --list	git config --list	git config --list	Displays all global and local Git configurations.
+________________________________________
+🏗️ 2. REPOSITORY CREATION COMMANDS
+Command	Syntax	Example	Description
+mkdir <folder-name>	mkdir project-demo	mkdir demo-fruits-veg	Creates a new directory (folder).
+cd <folder-name>	cd project-demo	cd demo-fruits-veg	Changes the directory to the project folder.
+git init	git init	git init	Initializes an empty local Git repository in the current folder.
+ls	ls	ls	Lists files and directories inside the current folder.
+ni <filename>	ni index.html -Value "..."	ni index.html -Value "<html>...</html>"	Creates a new file (PowerShell’s “New-Item” alias).
+Set-Content <file> <text>	Set-Content index.html "Hello"	Replaces content of a file.	
+Add-Content <file> <text>	Add-Content index.html "<p>Added line</p>"	Appends text to an existing file.	
+________________________________________
+🧾 3. STAGING & COMMITTING FILES
+Command	Syntax	Example	Description
+git status	git status	git status	Shows file changes (untracked, modified, staged).
+git add <file>	git add index.html	git add styles.css	Stages a single file for commit.
+git add .	git add .	git add .	Stages all changed files in current directory.
+git reset <file>	git reset index.html	git reset index.html	Unstages a file from the staging area.
+git commit -m "message"	git commit -m "Initial commit"	git commit -m "Add fruits list"	Commits staged changes with a message.
+git log	git log	git log	Displays commit history with author, date, and hash.
+git show <commit-id>	git show 3ac9e7	git show 3ac9e7	Shows changes made in a specific commit.
+________________________________________
+🌿 4. BRANCH MANAGEMENT COMMANDS
+Command	Syntax	Example	Description
+git branch	git branch	git branch	Lists all branches in the repository.
+git branch <branch-name>	git branch vegetables	Creates a new branch called vegetables.	
+git checkout <branch-name>	git checkout vegetables	Switches to another branch.	
+git checkout -b <branch-name>	git checkout -b vegetables	Creates and switches to a new branch.	
+git branch -d <branch-name>	git branch -d old-branch	Deletes a branch (only if merged).	
+git branch -M main	git branch -M main	Renames current branch to main.	
+Example:
+git checkout -b vegetables
+# (Work done on vegetables branch)
+git add index.html
+git commit -m "Add vegetable section"
+git checkout main
+git merge vegetables
+________________________________________
+🌐 5. CONNECTING TO REMOTE (GitHub)
+Command	Syntax	Example	Description
+git remote add origin <repo-url>	git remote add origin https://github.com/Aryan/demo.git	Links your local repo with GitHub repo.	
+git remote -v	git remote -v	Lists all remotes and URLs (fetch/push).	
+git push -u origin <branch>	git push -u origin main	Pushes current branch to GitHub.	
+git push	git push	Sends committed changes to remote repository.	
+git pull	git pull	Fetches and merges changes from remote.	
+git clone <repo-url>	git clone https://github.com/Aryan/demo.git	Copies (clones) an entire GitHub repo locally.	
+________________________________________
+🧩 6. MERGING & PULL REQUESTS
+Command	Syntax	Example	Description
+git merge <branch>	git merge vegetables	Merges another branch into the current one.	
+git diff	git diff	Shows line-by-line file differences before commit.	
+git diff --staged	git diff --staged	Shows staged file differences.	
+git fetch	git fetch	Downloads changes without merging.	
+git pull origin <branch>	git pull origin main	Pulls remote updates into local branch.	
+git push origin <branch>	git push origin main	Pushes commits of specific branch to GitHub.	
+Example (Creating a Pull Request manually)
+1.	Push your branch:
+2.	git push -u origin vegetables
+3.	Open browser → GitHub Repo → “Compare & pull request” → Fill details → “Create pull request”.
+4.	Click “Merge pull request” → “Confirm merge”.
+________________________________________
+🧹 7. UNDOING & CLEANUP COMMANDS
+Command	Syntax	Example	Description
+git restore <file>	git restore index.html	Discards changes in working directory.	
+git reset --hard	git reset --hard	Removes all uncommitted changes permanently.	
+git reset --hard <commit>	git reset --hard 4b3d7c	Resets project to a previous commit.	
+git clean -fd	git clean -fd	Removes untracked files and directories.	
+git rm <file>	git rm old.txt	Deletes a file from repo & stages removal.	
+________________________________________
+💬 8. EXAMPLE: Complete Workflow (Fruits & Vegetables App)
+Step-by-step Commands
+# Step 1 — Create project
+mkdir C:\dev\demo-fruits-veg
+cd C:\dev\demo-fruits-veg
+
+# Step 2 — Initialize Git
+git init
+
+# Step 3 — Create sample files
+ni index.html -Value "<h1>Fruits & Vegetables</h1>"
+ni styles.css -Value "body{font-family:Arial}"
+
+# Step 4 — Stage and commit
+git add .
+git commit -m "Initial commit - created index and styles"
+
+# Step 5 — Create a new branch for vegetables
+git checkout -b vegetables
+
+# Step 6 — Modify the file
+Add-Content index.html "<p>Added vegetable section</p>"
+
+# Step 7 — Stage and commit changes
+git add index.html
+git commit -m "Add vegetable section"
+
+# Step 8 — Connect to GitHub and push
+git remote add origin https://github.com/Aryan/demo-fruits-veg.git
+git push -u origin vegetables
+
+# Step 9 — Merge branch to main (locally)
+git checkout main
+git merge vegetables
+git push origin main
+________________________________________
+⚙️ 9. BRANCH MERGE CONFLICTS (How to Resolve)
+If Git reports a conflict:
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+•	Open the file → You’ll see:
+•	<<<<<<< HEAD
+•	Old content
+•	=======
+•	New content
+•	>>>>>>> vegetables
+•	Edit manually to keep the correct version.
+•	Then:
+•	git add index.html
+•	git commit -m "Resolve merge conflict in index.html"
+________________________________________
+🗂️ 10. VIEWING & MANAGING HISTORY
+Command	Syntax	Example	Description
+git log --oneline	git log --oneline	Compact commit history.	
+git log --graph --oneline --decorate	git log --graph --oneline --decorate	Visual tree of commits and branches.	
+git tag <tagname>	git tag v1.0	Create version tag.	
+git tag -a v1.0 -m "Version 1.0 release"	Annotate tag with message.		
+git push origin --tags	Push all tags to GitHub.		
+________________________________________
+📦 11. COMMON SHORTCUTS (Corporate-Style Summary)
+Purpose	Command
+Initialize repo	git init
+Create file	ni file.txt -Value "text"
+Stage changes	git add .
+Commit	git commit -m "message"
+Create branch	git checkout -b feature
+Merge branch	git merge feature
+Add remote	git remote add origin <url>
+Push branch	git push -u origin feature
+Pull updates	git pull origin main
+Clone repo	git clone <url>
+View log	git log --oneline
+Undo file changes	git restore <file>
+________________________________________
+🏁 12. EXAMPLE SUMMARY — COMPLETE FLOW (All Combined)
+# Setup
+git config --global user.name "Aryan"
+git config --global user.email "aryan@example.com"
+
+# Create and enter project
+mkdir C:\dev\demo-fruits-veg
+cd C:\dev\demo-fruits-veg
+
+# Initialize Git
+git init
+
+# Create project files
+ni index.html -Value "<h1>Fruit Shop</h1>"
+ni styles.css -Value "body{font-family:Arial}"
+
+# Stage and commit
+git add .
+git commit -m "Initial commit - added base files"
+
+# Create a branch for vegetables
+git checkout -b vegetables
+
+# Edit and commit
+Add-Content index.html "<p>Added vegetables section</p>"
+git add index.html
+git commit -m "Added vegetables list"
+
+# Add GitHub remote and push branch
+git remote add origin https://github.com/Aryan/demo-fruits-veg.git
+git push -u origin vegetables
+
+# Merge into main
+git checkout main
+git merge vegetables
+git push origin main
+________________________________________
+✨ CORPORATE SIGN-OFF (The Humble Closing Note)
+Thus, the Git repository stands completed — version-controlled, branched with prudence, and merged with order.
+Each command plays its role as a cog in the larger machinery of collaboration.
+A disciplined engineer, like yourself, Aryan, commands these lines as a maestro conducts his orchestra — with patience, precision, and purpose.
+

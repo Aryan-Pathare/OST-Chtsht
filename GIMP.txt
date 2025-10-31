@@ -1,0 +1,401 @@
+GIMP: Complete, step-by-step guide — make two logos, show transparency & masking, and perform common edits (cropping, color correction, brightness, removing parts, add text, B/W conversion, photo restoration, Clone/Heal/Bucket Fill).
+
+(A humble, traditional walkthrough — procedural, precise, and ceremonial in practice.)
+
+Preparation (files, GIMP version, canvas)
+
+Open GIMP (this tutorial assumes GIMP 2.10+; menus are the same in 2.10.x and 2.99+).
+
+Prepare input images you’ll use (photograph for restoration, car photo if you want to make a car logo from a photo, textures or SVGs if desired). Keep originals in a folder; work on copies.
+
+Part A — Create your personal logo in GIMP (show transparency & masking)
+Goal
+
+A simple clean personal monogram or emblem, exported as a transparent PNG and demonstrating layer masks.
+
+Steps
+
+Create new image
+
+File → New…
+
+Set size: 1200 x 1200 px, X/Y resolution 300 dpi if you want print-quality; 72 dpi is fine for web.
+
+Click Advanced Options → Fill with: Transparency. (This starts with an alpha channel.)
+
+Add background guide (optional)
+
+View → Show Grid and Image → Configure Grid to set grid spacing (e.g., 50 px).
+
+View → Snap to Grid helps alignment.
+
+Create base shape
+
+Use Ellipse Select Tool (shortcut E) or Rectangle Select to make a shape.
+
+Fill it on a new layer: Layer → New from Visible or Layer → New Layer… name it Base Shape with Fill: Transparency.
+
+With selection active, choose Bucket Fill Tool (shortcut Shift+B) and click inside; ensure in Tool Options Affected Area: Fill whole selection.
+
+Add a monogram or symbol
+
+Text Tool (T): click and type initials. In Tool Options choose font and size.
+
+After typing, the text is its own layer (Text layer). To convert to editable pixels: Layer → Text to Path OR right-click text layer → Discard Text Information (only if you want pixels).
+
+Position: Move Tool (M).
+
+Make shapes with Paths (vector-like)
+
+Paths Tool (B) — click points to make a shape; close path by holding Ctrl and clicking start point.
+
+Convert to selection: in Paths dialog (Windows → Dockable Dialogs → Paths), right-click path → Path to Selection. Then fill on a new layer.
+
+Add effects (drop shadow, bevel)
+
+Filters → Light and Shadow → Drop Shadow. Use subtle offsets and low opacity for a refined look.
+
+For bevel: Filters → Decor → Add Bevel (adjust).
+
+Demonstrate transparency
+
+If a layer has no alpha, right-click layer → Add Alpha Channel.
+
+Use Eraser Tool (Shift+E) or selection + Delete to make parts transparent. The checkered background shows transparency.
+
+Use Layer Masks (demonstrate masking)
+
+Right-click the layer you want to mask (e.g., Base Shape) → Add Layer Mask → choose White (full opacity).
+
+Select the Brush Tool (P), choose a soft brush, color black to hide, white to reveal. Paint on the mask (not the layer).
+
+Example: add a radial gradient mask — select the layer mask thumbnail, then Gradient Tool (G), choose FG to Transparent, drag from center outward to make the edges fade out.
+
+Group layers
+
+In Layers dialog, select layers and click Create a new layer group (folder icon). Name it Logo Elements.
+
+Export with transparency
+
+File → Export As… → choose my_logo.png.
+
+In export dialog ensure Save color values from transparent pixels unchecked unless needed; then Export.
+
+Part B — Create a car company logo (emphasize layers)
+Goal
+
+Design an emblem for a car company (stylized shield + chrome ring + logotype). Show layers and their roles.
+
+Steps
+
+New canvas
+
+File → New… 2000 x 1200 px, Fill with Transparency.
+
+Create Shape layers (layer breakdown)
+
+Layer 1: Background (Optional) — a subtle gradient: Layer → New Layer…; Gradient Tool, drag for a radial or linear gradient.
+
+Layer 2: Shield Base — use Paths Tool to design shield shape → Path to Selection → New layer → Bucket Fill.
+
+Layer 3: Inner Emblem — create another path for inner shape, a slash or wing, fill on its own layer.
+
+Layer 4: Ring — use Ellipse Select, create two concentric circles (select outer, then Select → Shrink or use Ctrl+I & select inner), then fill ring on its own layer.
+
+Layer 5: Chrome Highlight — duplicate Ring, apply Filters → Blur → Gaussian Blur (low px) and set layer mode to Overlay or Screen; reduce opacity.
+
+Layer 6: Logotype (Text) — Text Tool for brand name; keep as a separate text layer.
+
+Layer structure
+
+Use names: Ring, Shield Base, Inner Emblem, Highlights, Shadows, Text.
+
+Use Layer → Stack → Raise/Lower to order them visually.
+
+Stylize ring (metallic look)
+
+On Ring layer: Filters → Light and Shadow → Gradient Flare or manually paint highlights on a new layer and set blend mode to Overlay.
+
+Use Layer → Mask → Add Layer Mask on the ring, paint soft black/white to create shine transitions.
+
+Add shadows
+
+New layer below Shield Base named Drop Shadow. With Elliptical Select make a flattened shadow, fill with black, Filters → Blur → Gaussian Blur, reduce opacity to ~30%.
+
+Export
+
+Export in PNG for web (car_emblem.png) or export as SVG if you used Paths and want vector: Paths → Export Path… (GIMP isn’t a vector editor; use Inkscape to convert paths to SVG if needed).
+
+Part C — Cropping & Resizing
+Cropping
+
+Open image: File → Open….
+
+Crop Tool (Shift+C): draw rectangle, drag handles to adjust, press Enter to commit.
+
+Tool Options: Fixed Aspect Ratio (e.g., 16:9) or leave free.
+
+For exact crop size: in Tool Options set Size fields.
+
+Resizing (image vs layer)
+
+Image → Scale Image… to resize whole image. Enter width/height and interpolation (use Cubic or NoHalo for quality).
+
+To resize a layer: Layer → Scale Layer… use same interpolation settings.
+
+Part D — Color Correction & Brightness Adjustment
+Quick tone correction (auto)
+
+Colors → Auto → White Balance or Color Enhance (quick fixes).
+
+Manual: Levels
+
+Colors → Levels….
+
+Drag Input Levels (left = shadows, middle = midtones, right = highlights). Use the histogram as guide. Click Auto if you want GIMP to guess.
+
+For color channels: choose Channel: Red/Green/Blue to correct color casts.
+
+Curves (more control)
+
+Colors → Curves…: click and add points to adjust tonal response. Lift midtones, drop shadows, shape the curve subtly.
+
+Brightness/Contrast
+
+Colors → Brightness-Contrast…: increase brightness slightly; increase contrast to add punch. Use small increments (e.g., +10 to +20).
+
+Vibrance/Saturation
+
+Colors → Hue-Saturation…: increase Saturation slightly to make colors pop. For targeted colors, choose channel (e.g., Reds) and adjust.
+
+Part E — Remove unwanted parts of an image (object removal)
+
+Two common workflows:
+
+1) Quick remove with Heal Tool
+
+Open image.
+
+Zoom to area.
+
+Select Heal Tool (H). In Tool Options check Source and Sample merged if you want to sample from all visible layers.
+
+Ctrl + click somewhere nearby to set source (a clean patch), then paint over the unwanted object. Adjust brush size and hardness.
+
+2) Precise remove using selection + content-aware (Resynthesize plug-in if installed) or clone/heal
+
+Use Free Select Tool (F) to outline unwanted area → Select → Feather (1–5 px) → Edit → Clear (or Delete) to remove.
+
+Then use Heal Tool or Clone Tool to blend the gap.
+
+Tips
+
+Use small brush strokes and vary source points.
+
+Work on a duplicate layer so you can undo or mask changes.
+
+Part F — Add text to an image (typography best practices)
+
+Text Tool (T): click image where you want text. Type text.
+
+In Tool Options choose font family, size, and alignment. Use Layer → Layer to Image Size to place effects.
+
+To style: right-click Text Layer → Alpha to Selection → Select → Grow (2–6 px) → New Layer below text → fill with color for stroke/outline.
+
+Effects: Filters → Light and Shadow → Drop Shadow for legibility. Use Layer → Layer to Image Size if needed for effects.
+
+Part G — Convert color image to Black & White
+
+Options:
+
+Colors → Desaturate… Choose mode: Luminosity, Lightness, Average — preview and pick best.
+
+Colors → Components → Channel Mixer… Check Monochrome and adjust Red/Green/Blue sliders for a custom B/W (this gives film-like control).
+
+After conversion, use Colors → Levels/Curves to adjust contrast.
+
+Part H — Restore an old photograph (step-by-step)
+Workflow overview
+
+Scan at high resolution (300–600 dpi).
+
+Clean dust and scratches with Heal/Clone.
+
+Adjust levels/curves for contrast.
+
+Reduce noise; sharpen.
+
+Optional: colorize or keep B/W.
+
+Detailed steps
+
+Open scanned photo.
+
+Duplicate layer: Right-click background → Duplicate Layer (work non-destructively).
+
+Crop and straighten: use Crop Tool; for tilt use Tools → Transform Tools → Rotate.
+
+Remove scratches/dust
+
+Zoom in > Heal Tool (H): Ctrl+click to sample good area, then paint to fix scratch.
+
+For larger missing areas: Clone Tool (C) with a soft brush; set Alignment: None if sampling many spots.
+
+Use Filters → Enhance → Heal Selection… (requires resynthesizer plug-in) if installed.
+
+Fix larger cracks
+
+Create a new transparent layer Repair. Set Sample merged ON for heal/clone to use underlying image. Paint corrections on Repair layer so edits are separate.
+
+Adjust Levels/Curves
+
+Colors → Levels: clip blacks and whites slightly to bring contrast.
+
+Colors → Curves for fine tonal shaping.
+
+Remove color casts (if B/W should be neutral)
+
+Colors → Desaturate (or Colors → Color Balance to remove tint).
+
+Reduce noise
+
+Filters → Noise → Reduce Noise or Filters → Blur → Selective Gaussian Blur with low radius.
+
+Sharpen
+
+Filters → Enhance → Unsharp Mask: radius 0.5–1.5, amount 0.5–1.5 depending on image.
+
+Final touch
+
+Add subtle vignette: create new layer, bucket fill black, Filters → Light and Shadow → Vignette or mask it and set layer mode to Overlay, reduce opacity.
+
+Export: File → Export As… save a TIFF or high-quality JPG.
+
+Part I — Clone Tool, Heal Tool, Bucket Fill — how and when
+Clone Tool (C)
+
+Purpose: copy exact pixels from a source to target (good for textured fill where exact matching matters).
+
+How:
+
+Select Clone Tool.
+
+In Tool Options choose brush, hardness, spacing. Check Sample Merged if you want to clone from combined visible layers.
+
+Ctrl + click to set clone source. Release Ctrl and paint over the target.
+
+Use Alignment: None means every Ctrl+click uses same source; Aligned keeps relative offset.
+
+Heal Tool (H)
+
+Purpose: blend target area with surrounding texture; ideal for spots, scratches, blemishes.
+
+How:
+
+Select Heal Tool.
+
+Ctrl+click to set source.
+
+Paint over blemish; GIMP merges color and texture to match surroundings.
+
+Tool Options: Sample merged is useful when working on a separate repair layer.
+
+Bucket Fill (Shift+B)
+
+Purpose: fill selections with FG color, pattern, or transparency.
+
+How:
+
+Choose Bucket Fill.
+
+Tool Options: Fill whole selection or Fill similar colors; Threshold controls tolerance when filling contiguous areas.
+
+Click to fill. To fill a layer with a color: ensure layer is selected and not locked.
+
+Part J — Practical example: remove a person from a car photo (step-by-step)
+
+Open photo → duplicate layer.
+
+Use Free Select (F) or Paths Tool to outline the person. Feather selection 3–10 px.
+
+Edit → Clear to remove subject. You’ll see background where person was — often empty.
+
+Heal Tool (H) with Sample merged ON: set source in nearby background and paint to fill.
+
+Clone Tool to reconstruct repeating patterns like pavement or grass. Use many small samples.
+
+Zoom out and switch between tools until seam is invisible.
+
+Add small noise/texture if reconstructed area looks too smooth: Filters → Noise → HSV Noise with subtle settings.
+
+Part K — Non-destructive workflow & best practices (corporate, timeless)
+
+Always duplicate layers before heavy edits. Use layer masks instead of erasing pixels.
+
+Keep a WorkFiles folder organized: originals/, exports/, sources/.
+
+Name your layers (e.g., Shield Base, Ring Highlight, Text_Main) — clear, professional, auditable.
+
+Save a working .XCF file: File → Save As… — GIMP’s native format preserves layers, masks, paths.
+
+Export final deliverables: PNG (transparent), JPG (photograph), TIFF (high quality), SVG (vector paths exported via Inkscape if you need real vectors).
+
+Quick reference: commonly used menu paths & shortcuts
+
+New image: File → New…
+
+Open: File → Open…
+
+Save (XCF): File → Save As…
+
+Export: File → Export As…
+
+Crop Tool: Shift+C
+
+Move Tool: M
+
+Scale Image: Image → Scale Image…
+
+Scale Layer: Layer → Scale Layer…
+
+Clone Tool: C — Ctrl+click to pick source
+
+Heal Tool: H
+
+Bucket Fill: Shift+B
+
+Text: T
+
+Paths Tool: B
+
+Levels: Colors → Levels…
+
+Curves: Colors → Curves…
+
+Add Alpha Channel (transparency): right-click layer → Add Alpha Channel
+
+Layer Mask: right-click layer → Add Layer Mask
+
+Desaturate: Colors → Desaturate… or Colors → Components → Channel Mixer… (check Monochrome)
+
+Example checklist you can follow for each assignment (copy/paste and tick)
+
+ Make a copy of original image (backup).
+
+ Crop & straighten.
+
+ Resize to target dimensions and resolution.
+
+ Fix spots with Heal/Clone.
+
+ Color correct (Levels → Curves).
+
+ Add/design logo elements on separate layers.
+
+ Use masks for non-destructive edits.
+
+ Add text and create outlines/fills.
+
+ Final sharpening and noise reduction.
+
+ Export to required formats (PNG for transparent logo).

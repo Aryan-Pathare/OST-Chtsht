@@ -1,0 +1,239 @@
+🧮 PRACTICAL NO. 27 — Linux Commands Demonstration
+
+Aim:
+To perform basic file and directory operations in Linux, demonstrate links, and display system information using suitable commands.
+
+⚙️ (a) Create a directory “OST” and add a lab file
+🎯 Objective
+
+Create a folder named OST and a text file inside it.
+
+🧭 Steps & Commands
+
+Open Terminal
+
+Create the Directory
+
+mkdir OST
+
+
+📝 Explanation:
+mkdir = “make directory”. This creates a new folder named OST in the current path.
+
+Change to that Directory
+
+cd OST
+
+
+📝 Explanation:
+cd = “change directory” – moves you into the newly created folder.
+
+Create a Lab File
+
+touch lab1.txt
+
+
+📝 Explanation:
+touch creates an empty file.
+(Alternative: nano lab1.txt or vi lab1.txt to open and edit it.)
+
+Add Content to the File
+
+echo "Operating Systems Lab - Experiment 1" > lab1.txt
+
+
+📝 Explanation:
+The echo command outputs text, and > writes (redirects) it into the file.
+
+Verify File Creation
+
+ls -l
+
+
+📝 Explanation:
+Lists files in the current directory with detailed information (permissions, owner, size, and date).
+
+Expected Output Example:
+
+-rw-r--r--  1 aryan  student  35 Oct 31 07:45 lab1.txt
+
+🧾 (b) Display the lab file contents with word count
+🎯 Objective
+
+Display the text file content and count number of lines, words, and characters.
+
+🧭 Steps & Commands
+
+Display File Contents
+
+cat lab1.txt
+
+
+📝 Explanation:
+Displays the full content of the file on the screen.
+Example output:
+
+Operating Systems Lab - Experiment 1
+
+
+Count Words in File
+
+wc lab1.txt
+
+
+📝 Explanation:
+wc = “word count”.
+Displays:
+
+<lines> <words> <characters> filename
+
+
+Example Output:
+
+1 5 35 lab1.txt
+
+
+Means: 1 line, 5 words, 35 characters.
+
+To see only word count:
+
+wc -w lab1.txt
+
+
+Only lines: wc -l lab1.txt
+Only characters: wc -c lab1.txt
+
+🔗 (c) Create Soft and Hard Links for a file named ‘chap1’
+🎯 Objective
+
+To demonstrate the concept of file linking — both soft (symbolic) and hard links.
+
+🧭 Steps & Commands
+
+Create Original File
+
+echo "This is Chapter 1 of OST Lab." > chap1.txt
+
+
+Create a Hard Link
+
+ln chap1.txt chap1_hardlink.txt
+
+
+📝 Explanation:
+
+ln creates a hard link.
+
+Both files now share the same inode and data.
+
+Deleting one does not affect the other.
+
+Create a Soft (Symbolic) Link
+
+ln -s chap1.txt chap1_softlink.txt
+
+
+📝 Explanation:
+
+ln -s creates a soft link (like a shortcut).
+
+If original file chap1.txt is deleted, this link breaks.
+
+List All Files with Details
+
+ls -li
+
+
+📝 Explanation:
+The -i flag displays the inode number.
+Hard links share the same inode; soft links do not.
+
+Expected Output Example:
+
+12345 -rw-r--r-- 2 aryan users 35 Oct 31 07:50 chap1.txt
+12345 -rw-r--r-- 2 aryan users 35 Oct 31 07:50 chap1_hardlink.txt
+12346 lrwxrwxrwx 1 aryan users  9 Oct 31 07:50 chap1_softlink.txt -> chap1.txt
+
+📅 (d) Display system details
+🎯 Objective
+
+Display system-related information and estimate disk usage.
+
+🧭 Commands & Explanations
+
+Display Today’s Date
+
+date
+
+
+📝 Displays the current date and time.
+Example Output:
+
+Thu Oct 31 07:55:23 IST 2025
+
+
+Display the Current Logged-in User
+
+whoami
+
+
+📝 Shows the username of the current session.
+Example Output:
+
+aryan
+
+
+Display System Hostname
+
+hostname
+
+
+📝 Displays the computer’s network name (host name).
+Example Output:
+
+Aryan-PC
+
+
+Estimate Disk Usage
+
+du -h
+
+
+📝 du stands for “disk usage” — it shows how much space each directory or file occupies.
+The -h option means human-readable format (KB, MB, GB).
+Example Output:
+
+4.0K   ./OST
+8.0K   .
+
+
+To check specific file size:
+
+du -sh chap1.txt
+
+
+Example Output:
+
+4.0K chap1.txt
+
+🖥️ Summary of Commands with Purpose
+Command	Description
+mkdir OST	Creates a new directory
+cd OST	Changes to that directory
+touch lab1.txt	Creates an empty file
+echo "text" > file	Adds content to file
+cat file	Displays file content
+wc file	Counts lines, words, characters
+ln file linkname	Creates a hard link
+ln -s file linkname	Creates a soft link
+ls -li	Lists files with inode numbers
+date	Displays system date and time
+whoami	Displays logged-in username
+hostname	Displays system name
+du -h	Estimates disk usage in human-readable form
+🏁 Conclusion
+
+In the quiet hum of the terminal, every command echoes discipline —
+Directories rise, files speak, and links bridge unseen worlds.
+Through Linux, we learn not only to control the machine,
+But to appreciate the elegant rhythm of order and precision.

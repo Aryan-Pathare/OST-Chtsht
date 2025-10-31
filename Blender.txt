@@ -1,0 +1,398 @@
+General setup (do this once)
+
+Open Blender. File → New → General.
+
+Save your file: File → Save As… → project_name.blend.
+
+Set workspace: use Layout workspace for modeling. Toggle Viewport Shading (top-right of 3D View) to Material Preview or Rendered when checking materials.
+
+Navigation: Middle Mouse Button (MMB) = rotate view; Shift+MMB = pan; Scroll = zoom.
+
+Toggle Edit/Object mode: Tab. Accept default keymap.
+
+1) Cup / Mug — detailed modeling, transparency & smooth shading
+
+Goal: hollow mug with handle, thickness, smooth shading and realistic bevels.
+
+Steps:
+
+Add base mesh
+
+Object Mode → Add → Mesh → Cylinder.
+
+In lower-left Add Cylinder panel (if visible): Vertices = 32, Radius = 1, Depth = 1.6. (Or press F9 immediately after adding.)
+
+Scale to mug proportions
+
+S then Z → 0.9 (scale height shorter).
+
+S then X/Y to adjust radius as needed.
+
+Create interior (hollow)
+
+With cylinder selected, Tab → Edit Mode.
+
+Select top face: 3 (Face select) → click top face.
+
+Inset top rim: I → type 0.08 (or drag) to create rim lip.
+
+Extrude downward to make inner cavity: E → Z → type -0.9 (pull inwards downward). Immediately after extrude, press S then scale slightly smaller (so walls have thickness).
+
+Alternatively (preferred, clean): Leave as single shell and use Solidify Modifier later.
+
+Add thickness (Solidify)
+
+Tab → Object Mode. Properties panel → Modifiers tab (wrench icon) → Add Modifier → Solidify.
+
+Thickness: -0.08 (negative if normals are inverted) or 0.08. Offset 1 or 0 depending direction. Increase Offset until thickness looks correct.
+
+Apply only after you’re happy: Apply (down-arrow on modifier).
+
+Model the handle
+
+Object Mode → Add → Mesh → Torus.
+
+Torus settings: Major Segments 24, Minor 16, Major Radius 0.9, Minor Radius 0.18.
+
+Move handle into place: select torus → G then X/Y/Z to position. Rotate: R Y 90 if needed. Use S to scale.
+
+In Edit Mode, adjust vertices to join to mug: Position so torus intersects body where you want handle attached.
+
+Join objects: select mug then handle (Shift+Click) → Ctrl+J (Object → Join). Now one object.
+
+In Edit Mode, merge seam vertices if needed: Select overlapping verts → M → By Distance (formerly Merge by Distance). Adjust threshold in bottom-left.
+
+Improve topology: use Ctrl+R (Loop Cut) near attachment to add loops and shape the junction. Slide loops to create smooth transition.
+
+Bevel edges (comfort)
+
+Edit Mode, Edge select (2) → select rim top edge and handle base edges.
+
+Ctrl+B (Bevel) and move mouse; wheel mouse to add segments (e.g., 3–6 segments), type value 0.02–0.05. This softens edges.
+
+Subdivision Surface for smoothness
+
+Object Mode → Modifiers → Add Modifier → Subdivision Surface.
+
+Levels Viewport 2, Render 3. If the ring/top loses shape, add a Bevel Modifier (or crease edges).
+
+Use Ctrl+R loop cuts near edges to hold shape (more loops = crisper).
+
+Normals & Shade Smooth
+
+Object Mode → Right-click → Shade Smooth.
+
+If shading artifacts occur: Object Data Properties (green triangle) → Normals → Auto Smooth enabled; Angle ~30°.
+
+Materials
+
+Properties → Material (sphere icon) → New. Set Base Color, Metallic 0.1-0.4, Roughness 0.3 for ceramic; for glossy ceramic, Metallic 0, Roughness 0.15.
+
+Final touches
+
+Add a ground plane: Add → Mesh → Plane → scale S 10. Add HDRI or light: Add → Light → Area; or use World Properties → Color → Environment Texture (if using HDRI).
+
+Export / Render
+
+Set camera, press F12 to render.
+
+Export: File → Export → FBX/OBJ if needed, or File → Export → PNG for rendered image.
+
+Notes:
+
+Use Solidify to guarantee wall thickness rather than manual extrude if you want consistent thickness.
+
+Save iterations: mug_v01.blend, mug_v02.blend.
+
+2) Ball — Football (Soccer ball) and Basketball — two approaches
+
+Two approaches: (A) geometric panels (advanced) or (B) shaded sphere with textures (recommended for quick realistic result). I’ll include both.
+
+A — Quick & photoreal (texture-based): Basketball or Football
+
+Add base sphere
+
+Object Mode → Add → Mesh → UV Sphere. Segments 64, Rings 32 for smoothness.
+
+Shade Smooth
+
+Right-click → Shade Smooth.
+
+Material & texture
+
+Properties → Material → New.
+
+For Basketball: use a diffuse base color orange, add a Bump/Normal map (procedural) for leather grain:
+
+In Shader Editor: Add Noise Texture → ColorRamp → feed to Bump node → Normal input of Principled BSDF. Tweak scale 50 and detail.
+
+Add black groove lines by painting in Texture Paint or by creating a procedural mask (Voronoi / Musgrave) or simple texture image (preferred).
+
+For Football (pattern): either use an image texture of a soccer ball UV-mapped to sphere, or paint panels in Texture Paint:
+
+UV Unwrap: Edit Mode → U → Unwrap for proper painting.
+
+Enter Texture Paint workspace and paint panels; or prepare image in external editor and assign as Image Texture node.
+
+B — Geometric panels (truncated icosahedron) — advanced
+
+(This is more mathematically exact and takes more steps)
+
+Option 1: Use an Add-On or external model of truncated icosahedron. If not available, do this:
+
+Add → Mesh → Icosphere (Subdivision 2).
+
+Modifiers: Use Remesh / Boolean operations and manual modeling to create pentagon/hexagon panels — complex and long; for production, artists often use texture or a premade truncated icosahedron mesh.
+
+Recommendation: for students, use texture approach (B1), which is efficient and photoreal.
+
+Common finishing steps (both types)
+
+Material: Principled BSDF. For football, set base color white, add black panels via mask.
+
+UV: Edit Mode → U → Smart UV Project (or Sphere Projection).
+
+Bake (if needed): create maps (Normal, AO, Base Color).
+
+Export as OBJ/FBX.
+
+3) Toothpaste Tube — cylindrical tube with cap and crushed end
+
+Steps:
+
+Add base mesh
+
+Object Mode → Add → Mesh → Cylinder. Vertices 32, Radius 0.4, Depth 2.4.
+
+Rotate: R X 90 if you want it lying horizontally.
+
+Scale and position
+
+S scale in X/Y to get tube thickness; S then Z to set length.
+
+Cap
+
+Object Mode → Add → Mesh → Cylinder. Vertices 32, Radius 0.45, Depth 0.25.
+
+Position at tube opening.
+
+Inset top face for threads: Edit Mode → select top face → I → 0.9 → E small downward extrude to create inner cap lip.
+
+For screw threads (visual only): add a shallow Bevel or create embossed ridges using a texture or boolean spiral (advanced).
+
+Make tube hollow
+
+Edit Mode on tube: select one end face (cap end) → I to inset → E extrude inward slightly then delete inner face or use Solidify Modifier (Object Mode → Modifiers → Solidify Thickness 0.02).
+
+Crush / folded end
+
+Edit Mode → select vertices at the opposite end (select few loops) → S scale in one axis to pinch; use Proportional Editing (O toggle) to smoothly deform. Move and rotate as needed to create folded look. Press G then Y and drag with proportional falloff.
+
+Seam / seam line
+
+Add a small seam: create a thin plane, wrap around tube with Shrinkwrap Modifier:
+
+Add plane, model seam strip, place around tube, add Modifier → Shrinkwrap target tube, set Mode = Nearest Surface Point, apply.
+
+Subdivision and smoothing
+
+Add Subdivision Surface modifier (Levels 2). Use supporting loop cuts (Ctrl+R) to preserve sharpness where needed (cap edges).
+
+Materials and label
+
+Unwrap tube: Edit Mode → U → Cylinder Projection (or Unwrap with seams).
+
+Create an image label in external editor (PNG) and use as Image Texture in material; use UV Editor to place label.
+
+For plastic sheen: Principled BSDF: Roughness 0.25, Specular 0.5.
+
+Final
+
+Apply small scratches/normal map for realism.
+
+Render and export.
+
+4) Pen / Pencil — two variations: Ballpoint Pen & Wooden Pencil
+Ballpoint Pen
+
+Barrel
+
+Add → Mesh → Cylinder. Vertices 32. Scale S Z to long thin shape (e.g., Length 0.15 x 8).
+
+In Edit Mode, add loop cuts (Ctrl+R) to control segments for taper at tip.
+
+Taper tip
+
+In Edit Mode, select end faces/verts and scale down (S) to form tip; extrude (E) slightly to create the metal tip.
+
+Clip / Grip
+
+Add another cylinder for grip: narrower radius; boolean difference or just place and apply materials separately.
+
+Clip (metal)
+
+Add → Mesh → Cube → Edit Mode shape into clip (extrude, bevel). Place with G and R.
+
+Use Subdivision Surface for smoothness; add supporting loops to keep form crisp.
+
+Nib / Ball
+
+For ballpoint, create a tiny sphere at tip: Add → UV Sphere → scale tiny and place inside tip.
+
+Materials
+
+Barrel: Plastic material; Grip: rubber roughness higher. Clip: metal (Principled BSDF Metallic 1, Roughness 0.2).
+
+Assemble
+
+Join pieces using Ctrl+J if you want single mesh, or keep as collection.
+
+Wooden Pencil
+
+Hexagonal body
+
+Add → Mesh → Cylinder. Vertices 6 (hex). Scale for length.
+
+Create point
+
+Edit Mode → select tip face → Ctrl+B (bevel) or extrude and scale to shape lead. For inner lead, inset face and extrude small dark cone.
+
+Eraser
+
+Add small cube scaled and beveled at end; or cylinder for ferrule. Use materials: rubber for eraser (pink), metal for ferrule.
+
+Sharpened wood
+
+Edit Mode: select tip region → Inset and extrude slightly to create wood taper. Assign separate material to the wood (lighter color).
+
+Materials & texture
+
+For wooden grain, use an image texture or procedural noise on the wood part.
+
+Final
+
+Shade smooth on cylindrical parts, shade flat on hex faces if desired (select faces → Face → Shade Flat).
+
+5) Cricket Bat — modeling from reference image
+
+Steps:
+
+Reference image
+
+Add reference: Add → Image → Reference → select bat side photo. Position in Top/Front view (Numpad 1 = front).
+
+Use as blueprint. Reduce opacity in object properties if needed.
+
+Start shape
+
+Add → Mesh → Plane. Rotate to align with reference. Tab → Edit Mode.
+
+In Vertex select (1) mode, create outline of bat by moving verts: G to position and E to extrude outline around shape.
+
+After closed outline, select all → F to fill face.
+
+Extrude to thickness
+
+With face selected → E extrude along local normal slightly for thickness (~0.06 m).
+
+Alternatively use Solidify Modifier: Object Mode → Modifiers → Solidify Thickness 0.04.
+
+Handle
+
+Add → Mesh → Cylinder. Vertices 16, radius small (e.g., 0.02), depth length of handle.
+
+Position and join to blade: G move into place.
+
+Use Boolean or carefully model adjoining connection: add loop cuts (Ctrl+R) to blade to shape handle pocket.
+
+Shaping blade curve
+
+In Edit Mode, select face loops and use Proportional Editing (O) to bend/curve the bat gently to match profile.
+
+Use S scale and G move to thin the edges and thick center sweet spot.
+
+Edge rounding
+
+Bevel edges: Edge select → select perimeter edges → Ctrl+B and add segments 2–4.
+
+Grain & wood texture
+
+UV unwrap blade: Edit Mode → select all → U → Unwrap (with seams along edges).
+
+Create or use a wood texture in Shader Editor: use Image Texture (wood) or procedural Wave / Musgrave for grain; plug into Principled BSDF Base Color and Bump nodes for relief.
+
+Stitches / stickers
+
+Add plane for sticker graphics, assign image texture with alpha, position on bat face with slight offset (use Shrinkwrap to adhere).
+
+Final modifiers
+
+Apply Subdivision Surface minimally if you want more smoothness; but cricket bats are fairly low-poly with bevels.
+
+Materials
+
+Blade: Wooden material (roughness ~0.4). Handle: Leather rubber grip (roughness higher), possibly use normal map for grip texture.
+
+Export & render
+
+Set up camera and lights; render with F12.
+
+Useful Blender menus & shortcuts (condensed, for reference)
+
+Add mesh: Shift+A → Mesh → [type]
+
+Move/Rotate/Scale: G / R / S
+
+Global / axis constraint: G then X/Y/Z
+
+Loop Cut: Ctrl+R
+
+Bevel: Ctrl+B
+
+Extrude: E
+
+Inset: I
+
+Knife: K
+
+Merge: M → By Distance
+
+Join objects: Ctrl+J
+
+Duplicate object: Shift+D
+
+Shade Smooth: Right-click → Shade Smooth
+
+UV Unwrap: U → (Unwrap / Cylinder Projection / Smart UV Project)
+
+Subdivision Modifier: Properties → Modifiers → Add Modifier → Subdivision Surface
+
+Solidify: Add Modifier → Solidify
+
+Boolean: Add Modifier → Boolean
+
+Apply modifier: Modifier panel → Apply (Object Mode only)
+
+Toggle Proportional Editing: O
+
+Toggle snapping: magnet icon
+
+Toggle X-Ray in Edit Mode: Alt+Z (or enable in viewport)
+
+Render: F12 ; Save render Image → Save As…
+
+Export: File → Export → OBJ/FBX/STL
+
+Tips, best practices & small rituals (a humble close)
+
+Model low-to-mid poly first; add Subsurf only when shape is good.
+
+Keep topology quad-based when possible. Use loop cuts to control curvature.
+
+Work in metric units if you need real-world scale (Scene Properties → Units).
+
+Name your objects and materials like a seasoned professional: mug_body, mug_handle, bat_grain_mat.
+
+Save incremental versions: file_v01.blend, file_v02.blend.
+
+If a modeling step feels fiddly, pause and rotate the reference — shape seen from another angle reveals mistakes.

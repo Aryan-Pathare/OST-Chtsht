@@ -1,0 +1,310 @@
+🪶 PRACTICAL 28: Presentation on “Social Impact of Open Source and its Role in Government, Education, and Business”
+🎯 Objective
+
+To create a professional PowerPoint-style presentation using LibreOffice Impress on the given topic.
+
+🧭 Steps to Create Presentation
+
+Open LibreOffice Impress
+
+Start → LibreOffice → Impress → Blank Presentation → Create.
+
+Select Theme and Design
+
+Go to Slide → Slide Design → Select Background (Blue, Minimal, or Gradient)
+
+Slide 1: Title Slide
+
+Title: Social Impact of Open Source
+Subtitle: Role in Government, Education, and Business
+Presented by: Aryan Shah
+Branch: Information Technology, TSEC
+
+
+Insert relevant image: Insert → Image → From File (e.g., open-source logo)
+
+Slide 2: Introduction
+
+Content:
+
+Open Source means software with publicly available source code.
+
+Encourages collaboration, innovation, and transparency.
+
+Examples: Linux, Firefox, LibreOffice, Android.
+
+Slide 3: Role in Government
+
+Points:
+
+Reduces software licensing costs.
+
+Promotes data transparency.
+
+Encourages national self-reliance (Digital India initiatives).
+
+Example: Indian government’s “BOSS” Linux distribution.
+
+Slide 4: Role in Education
+
+Points:
+
+Provides free learning tools (LibreOffice, Moodle).
+
+Enhances coding literacy among students.
+
+Encourages innovation and open collaboration.
+
+Reduces dependency on costly proprietary software.
+
+Slide 5: Role in Business
+
+Points:
+
+Reduces IT infrastructure cost.
+
+Improves security through open audits.
+
+Enables startups to build on open frameworks.
+
+Examples: Red Hat, WordPress, MySQL.
+
+Slide 6: Social Impact
+
+Points:
+
+Builds digital inclusion.
+
+Strengthens community-based problem solving.
+
+Creates global collaboration culture.
+
+Slide 7: Conclusion
+
+“Open Source is not just code — it’s a culture of sharing, transparency, and empowerment.”
+
+Add Animations
+
+Slide → Custom Animation → Apply to Text or Bullet Points
+
+Transitions
+
+Slide → Slide Transition → Apply (Fade, Wipe, etc.)
+
+Save Presentation
+
+File → Save As → OpenSource_Impact.odp
+
+⚙️ PRACTICAL 29: Flowchart of Factorial Program (using Draw)
+🎯 Objective
+
+To design a flowchart that calculates factorial of a given number n using LibreOffice Draw.
+
+🧭 Steps
+
+Open LibreOffice Draw
+
+Start → LibreOffice → Draw → Blank Drawing.
+
+Use Flowchart Symbols
+
+Go to View → Toolbars → Drawing
+
+Select:
+
+Oval for Start/End
+
+Parallelogram for Input/Output
+
+Rectangle for Process
+
+Diamond for Decision
+
+Arrow for Flow Lines
+
+Design the Flowchart
+
+Flowchart Steps:
+
+Start
+ ↓
+Read n
+ ↓
+Initialize fact = 1
+ ↓
+i = 1
+ ↓
+Is i <= n ?
+  ↙          ↘
+Yes           No
+ ↓             ↓
+fact = fact * i
+ ↓
+i = i + 1
+ ↺ (back to check condition)
+ ↓
+Print fact
+ ↓
+Stop
+
+
+Connect with Arrows
+
+Use “Connector” tool from Drawing toolbar.
+
+Label each block clearly.
+
+Save File:
+File → Save As → Factorial_Flowchart.odg
+
+🧮 Formulae in LibreOffice Math (for Factorial)
+🧭 Steps to Write Formulae
+
+Open LibreOffice Math
+
+Start → LibreOffice → Math
+
+Enter the following expressions
+
+Formula	Math Code	Description
+Factorial of n	n!	Standard factorial notation
+Factorial definition	n! = n × (n - 1) × (n - 2) × … × 1	Expanded definition
+Recursive factorial	fact(n) = n × fact(n - 1)	Recursive formula
+Base condition	fact(0) = 1	Base case
+
+Save File:
+Factorial_Formula.odf
+
+🌿 PRACTICAL 30: Flowchart of Fibonacci Series using Draw
+🎯 Objective
+
+To draw the Fibonacci series flowchart for ‘n’ numbers.
+
+🧭 Flowchart Logic
+Start
+↓
+Read n
+↓
+Initialize a = 0, b = 1, i = 2
+↓
+Print a, b
+↓
+Is i < n ?
+↙          ↘
+Yes          No
+↓             ↓
+c = a + b
+↓
+Print c
+↓
+a = b
+↓
+b = c
+↓
+i = i + 1
+↺ (Back to condition)
+↓
+Stop
+
+
+Save File: Fibonacci_Flowchart.odg
+
+🧮 Formulae for Fibonacci (Math Tool)
+Formula	Math Code	Description
+General term	F_n = F_{n-1} + F_{n-2}	Fibonacci recurrence relation
+Base cases	F_0 = 0, F_1 = 1	Initial terms
+nth Fibonacci (closed form)	F_n = {( (1 + sqrt(5))^n - (1 - sqrt(5))^n )} / {2^n × sqrt(5)}	Binet’s formula
+
+Save File: Fibonacci_Formula.odf
+
+⚙️ PRACTICAL 31: Flowchart for Prime Number (using Draw)
+🎯 Objective
+
+To design a flowchart to check whether a number is prime or not.
+
+🧭 Flowchart Steps
+Start
+↓
+Read n
+↓
+Initialize flag = 0
+↓
+For i = 2 to n/2
+↓
+If n mod i == 0 ?
+↙          ↘
+Yes          No
+↓             ↓
+flag = 1     continue
+↓
+Break Loop
+↓
+If flag == 0 ?
+↙          ↘
+Yes         No
+↓             ↓
+Print "Prime"   Print "Not Prime"
+↓
+Stop
+
+
+Save File: PrimeNumber_Flowchart.odg
+
+🧮 Formulae for Prime (Math Tool)
+Formula	Math Code	Description
+Prime definition	n > 1 and for all i < n : n mod i ≠ 0	Condition for primality
+Composite definition	n = a × b, where a, b > 1	Not prime condition
+
+Save File: Prime_Formula.odf
+
+⚙️ PRACTICAL 32: Flowchart for Printing Table of Any Number (using Draw)
+🎯 Objective
+
+To design a flowchart to print the multiplication table of a number.
+
+🧭 Flowchart Steps
+Start
+↓
+Read n
+↓
+Initialize i = 1
+↓
+Is i <= 10 ?
+↙          ↘
+Yes          No
+↓             ↓
+Print n × i
+↓
+i = i + 1
+↺ (back to condition)
+↓
+Stop
+
+
+Save File: Table_Flowchart.odg
+
+🧮 Formulae for Table (Math Tool)
+Formula	Math Code	Description
+Multiplication expression	T_i = n × i	i-th term of the table
+Table for i = 1 to 10	for i = 1 to 10 : T_i = n × i	Range definition
+Example (for n=5)	T_i = 5 × i	Multiplication of 5
+
+Save File: Table_Formula.odf
+
+✨ FINAL PRESENTATION SUMMARY
+Task	Tool Used	File Type	File Name
+Open Source Presentation	Impress	.odp	OpenSource_Impact.odp
+Factorial Flowchart	Draw	.odg	Factorial_Flowchart.odg
+Factorial Formula	Math	.odf	Factorial_Formula.odf
+Fibonacci Flowchart	Draw	.odg	Fibonacci_Flowchart.odg
+Fibonacci Formula	Math	.odf	Fibonacci_Formula.odf
+Prime Flowchart	Draw	.odg	PrimeNumber_Flowchart.odg
+Prime Formula	Math	.odf	Prime_Formula.odf
+Table Flowchart	Draw	.odg	Table_Flowchart.odg
+Table Formula	Math	.odf	Table_Formula.odf
+🏁 Conclusion
+
+In the world of open knowledge and logic, LibreOffice tools are more than software —
+they are instruments of structured thought.
+Through Impress, Draw, and Math, an engineer learns not only to visualize data but to present it with grace and clarity —
+just as a poet crafts meaning through measured rhythm.

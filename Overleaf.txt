@@ -1,0 +1,217 @@
+🧾 PRACTICAL 33: Sample Report Card in LaTeX
+🎯 Objective
+
+To create a report card showing student details, subjects, marks, total, percentage, pass/fail, and remarks using mathematical formulae.
+
+🧮 LaTeX Code (Overleaf)
+\documentclass[a4paper,12pt]{article}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multirow}
+
+\begin{document}
+
+\begin{center}
+    \Large \textbf{THADOMAL SHAHANI ENGINEERING COLLEGE}\\[5pt]
+    \textbf{Department of Information Technology}\\[5pt]
+    \textbf{Report Card – Semester I}\\[10pt]
+\end{center}
+
+\noindent
+\textbf{Name:} Aryan Shah \hfill \textbf{Roll No:} 101 \\
+\textbf{Course:} B.E. Information Technology \hfill \textbf{Academic Year:} 2025–2026 \\[10pt]
+
+\begin{tabular}{|c|l|c|c|c|c|}
+\hline
+\textbf{Sr. No.} & \textbf{Subject} & \textbf{Max Marks} & \textbf{Obtained} & \textbf{Percentage} & \textbf{Result} \\ \hline
+1 & Data Structures & 100 & 85 & \(\frac{85}{100}\times100 = 85\%\) & Pass \\ \hline
+2 & Mathematics & 100 & 78 & 78\% & Pass \\ \hline
+3 & Physics & 100 & 66 & 66\% & Pass \\ \hline
+4 & Engineering Graphics & 100 & 91 & 91\% & Pass \\ \hline
+5 & Communication Skills & 100 & 88 & 88\% & Pass \\ \hline
+\end{tabular}
+
+\vspace{10pt}
+\noindent
+\textbf{Total Marks:} \(85 + 78 + 66 + 91 + 88 = 408\) / 500\\
+\textbf{Percentage:} \(\frac{408}{500}\times100 = 81.6\%\)\\
+\textbf{Grade:} Distinction\\
+\textbf{Remarks:} Excellent academic performance.\\[10pt]
+
+\begin{center}
+\rule{8cm}{0.4pt}\\
+Principal’s Signature
+\end{center}
+
+\end{document}
+
+🧾 PRACTICAL 34: Resume using LaTeX (Overleaf)
+🎯 Objective
+
+To create a professional resume containing personal details, education, skills, and hobbies.
+
+🧮 LaTeX Code
+\documentclass[a4paper,12pt]{article}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{center}
+    \Huge \textbf{Aryan Shah}\\[5pt]
+    \small Thadomal Shahani Engineering College, Mumbai\\
+    \small Email: aryan.shah@example.com \hspace{10pt} | \hspace{10pt} Phone: +91 98765 43210
+\end{center}
+
+\begin{flushright}
+\includegraphics[width=3cm]{photo.jpg} % Upload your image in Overleaf project
+\end{flushright}
+
+\section*{Career Objective}
+To secure a responsible position in the field of Information Technology where I can utilize my skills, contribute to organizational growth, and evolve into a visionary leader.
+
+\section*{Academic Qualifications}
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Course} & \textbf{Institute} & \textbf{Year} \\ \hline
+B.E. (Information Technology) & TSEC, Mumbai & Pursuing \\ \hline
+H.S.C (Science) & XYZ Jr. College & 2024 \\ \hline
+S.S.C & ABC High School & 2022 \\ \hline
+\end{tabular}
+
+\section*{Technical Skills}
+C, C++, Python, HTML, CSS, JavaScript, Git, Blender, LibreOffice
+
+\section*{Hobbies}
+Traveling, Video Editing, Coding, Public Speaking
+
+\section*{Personal Details}
+\begin{tabular}{rl}
+\textbf{Date of Birth:} & 10 March 2006 \\
+\textbf{Nationality:} & Indian \\
+\textbf{Languages Known:} & English, Hindi, Marathi \\
+\textbf{Address:} & Mumbai, Maharashtra \\
+\end{tabular}
+
+\end{document}
+
+🛒 PRACTICAL 35: Grocery Bill using LaTeX
+🎯 Objective
+
+To create a formatted bill that shows purchased items, total, and grand total with formulae.
+
+🧮 LaTeX Code
+\documentclass[12pt]{article}
+\usepackage{array,booktabs}
+
+\begin{document}
+
+\begin{center}
+\Large \textbf{SmartMart Grocery Store}\\
+123 Main Road, Andheri (W), Mumbai – 400058\\
+\textbf{GSTIN:} 27ABCS1234R1Z1\\[5pt]
+\hrulefill
+\end{center}
+
+\noindent \textbf{Bill No:} 1001 \hfill \textbf{Date:} 31 Oct 2025\\[10pt]
+
+\begin{tabular}{|c|l|c|c|c|c|}
+\hline
+\textbf{Code} & \textbf{Item Name} & \textbf{Qty} & \textbf{Unit Price (₹)} & \textbf{Amount (₹)} \\ \hline
+P001 & Rice 5Kg & 1 & 300 & \(1\times300=300\) \\ \hline
+P002 & Sugar 2Kg & 1 & 100 & 100 \\ \hline
+P003 & Tea Pack & 2 & 150 & \(2\times150=300\) \\ \hline
+P004 & Milk 1L & 3 & 60 & \(3\times60=180\) \\ \hline
+P005 & Bread & 1 & 40 & 40 \\ \hline
+\end{tabular}
+
+\vspace{10pt}
+\noindent
+\textbf{Subtotal:} \(300+100+300+180+40=920\) ₹\\
+\textbf{GST (5\%):} \(920\times0.05=46\) ₹\\
+\textbf{Grand Total:} \(920+46=966\) ₹\\[10pt]
+
+\begin{center}
+\textbf{Thank You for Shopping! Visit Again!}
+\end{center}
+
+\end{document}
+
+📊 PRACTICAL 36: Marklist of 20 Students for OST (LaTeX + Graphs)
+🎯 Objective
+
+To prepare a Marklist with calculations, highlighting low scores, and include graphs/pie charts.
+
+🧮 LaTeX Code
+\documentclass[a4paper,12pt]{article}
+\usepackage{booktabs, xcolor, colortbl, pgfplots, geometry}
+\geometry{margin=1in}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+\begin{center}
+\Large \textbf{Thadomal Shahani Engineering College}\\
+\textbf{Marklist – OST Subject (Batch 2025)}\\[10pt]
+\end{center}
+
+\begin{tabular}{|c|l|c|c|c|c|c|c|}
+\hline
+\textbf{Roll} & \textbf{Name} & \textbf{Attend.} & \textbf{Internal} & \textbf{Present.} & \textbf{Lab} & \textbf{Proj.} & \textbf{Total / 50}\\ \hline
+1 & Aryan Shah & 9 & 10 & 8 & 10 & 9 & 46 \\ \hline
+2 & Rahul Mehta & 6 & 8 & 7 & 5 & 6 & 32 \\ \hline
+3 & Sneha Patil & 10 & 9 & 9 & 10 & 10 & 48 \\ \hline
+4 & Riya Gupta & 8 & 7 & 6 & 7 & 5 & 33 \\ \hline
+5 & Neha Verma & 5 & 4 & 3 & 6 & 5 & \cellcolor{red!30}23 \\ \hline
+\end{tabular}
+
+\vspace{10pt}
+\noindent
+\textbf{Average Marks:} \((46+32+48+33+23)/5 = 36.4\)\\
+\textbf{Students Below 30\% Highlighted in Red.}\\
+
+\begin{center}
+\textbf{Category-wise Marks Distribution}
+\end{center}
+
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    xlabel={Category},
+    ylabel={Average Marks (out of 10)},
+    symbolic x coords={Attendance, Internal, Presentation, Lab, Project},
+    xtick=data,
+    nodes near coords,
+    ymin=0, ymax=10
+]
+\addplot coordinates {(Attendance,7.6) (Internal,7.6) (Presentation,6.6) (Lab,7.6) (Project,7)};
+\end{axis}
+\end{tikzpicture}
+
+\newpage
+\begin{center}
+\textbf{Overall Category Performance – Pie Chart}
+\end{center}
+
+\begin{tikzpicture}
+\pie[text=legend, color={blue!40, green!50, orange!60, yellow!70, red!40}]
+{20/Attendance, 20/Internal, 20/Presentation, 20/Lab, 20/Project}
+\end{tikzpicture}
+
+\end{document}
+
+🧭 OUTPUT SUMMARY
+Practical	Title	LaTeX Tools Used	Concepts Demonstrated
+33	Report Card	tabular, math symbols	Percent & formulae
+34	Resume	sections, geometry, image	Professional formatting
+35	Grocery Bill	tabular, arithmetic formula	Billing with totals
+36	Marklist	pgfplots, pie chart, color	Statistical visualization
+🏁 Conclusion
+
+In the grand theatre of documentation, LaTeX is the disciplined conductor —
+every mark, every space, and every formula obeys the command of logic.
+Through these exercises, you’ve mastered not just presentation but perfection —
+a hallmark of the true engineer and craftsman.

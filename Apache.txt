@@ -1,0 +1,179 @@
+Practical: Create and Demonstrate a Webpage using Apache Web Server
+🎯 Objective
+
+To create a simple webpage using HTML and host it on the Apache Web Server, so that it can be viewed from a browser using localhost.
+
+⚙️ Step 1: Install Apache Web Server
+🪟 For Windows Users:
+
+If you are using Windows, install XAMPP (which includes Apache, PHP, and MySQL).
+
+Download: https://www.apachefriends.org/index.html
+
+Install and open XAMPP Control Panel
+
+Start the Apache module.
+
+✅ Once started, visit http://localhost/ in your browser.
+You should see the Apache test page — confirming successful setup.
+
+🐧 For Linux (Ubuntu/Debian-based):
+sudo apt update
+sudo apt install apache2 -y
+sudo systemctl start apache2
+sudo systemctl enable apache2
+
+
+✅ Check status:
+
+sudo systemctl status apache2
+
+
+Then open your browser and type:
+👉 http://localhost
+If you see “It works!”, your server is running fine.
+
+🧱 Step 2: Create Your Webpage
+
+Let us design a simple webpage named index.html.
+
+📄 HTML Code
+
+Create the file inside Apache’s root directory:
+
+Windows (XAMPP):
+
+C:\xampp\htdocs\
+
+
+Linux:
+
+/var/www/html/
+
+✨ Example File: index.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to Aryan Motors</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #1f4037, #99f2c8);
+            font-family: "Segoe UI", sans-serif;
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+        }
+        h1 {
+            font-size: 48px;
+            text-shadow: 2px 2px 5px black;
+        }
+        p {
+            font-size: 20px;
+        }
+        .btn {
+            background-color: #ffffff;
+            color: #1f4037;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #d4e157;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Aryan Motors 🚗</h1>
+    <p>Innovation. Performance. Passion.</p>
+    <a class="btn" href="about.html">Learn More</a>
+</body>
+</html>
+
+🧩 Step 3: Add Another Page (Optional)
+
+Create a second page called about.html in the same folder.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Aryan Motors</title>
+</head>
+<body style="background-color:#e8f5e9; font-family:Verdana;">
+    <h2>About Aryan Motors</h2>
+    <p>Aryan Motors is dedicated to crafting futuristic vehicles combining design, innovation, and sustainability.</p>
+    <a href="index.html">← Back to Home</a>
+</body>
+</html>
+
+🧭 Step 4: Place the Files in Server Directory
+Platform	Folder Path	Command / Action
+Windows (XAMPP)	C:\xampp\htdocs\	Copy index.html and about.html
+Linux (Apache2)	/var/www/html/	sudo cp index.html /var/www/html/
+🚀 Step 5: Run Apache Server
+🪟 On Windows:
+
+Open XAMPP Control Panel
+
+Start Apache
+
+Open Browser → Type:
+
+http://localhost/
+
+
+or
+
+http://127.0.0.1/
+
+🐧 On Linux:
+sudo systemctl start apache2
+
+
+Then open your browser and visit:
+
+http://localhost/
+
+
+✅ You will see your webpage "Welcome to Aryan Motors" displayed beautifully!
+
+🧮 Step 6: Verify Logs (Optional, for Demonstration)
+
+To show you understand server-side operations:
+
+🔍 On Linux:
+cat /var/log/apache2/access.log
+
+🔍 On Windows:
+
+Check logs in:
+
+C:\xampp\apache\logs\access.log
+
+
+This shows the browsers that have accessed your page.
+
+🧠 Step 7: Stop the Server
+
+When finished:
+
+🪟 On Windows:
+
+Stop Apache in XAMPP Control Panel.
+
+🐧 On Linux:
+sudo systemctl stop apache2
+
+📘 Demonstration Summary
+Step	Task	Command/Action
+1	Install Apache	sudo apt install apache2 / XAMPP
+2	Create Webpage	Create index.html
+3	Copy to Root Directory	/var/www/html/
+4	Start Server	sudo systemctl start apache2
+5	View Page	http://localhost/
+6	Stop Server	sudo systemctl stop apache2
+✍️ Conclusion
+
+Through this exercise, you have built the bridge between creation and publication —
+from crafting an HTML page to presenting it through the mighty gates of the Apache server.
+It is a small step for the file system, but a great leap for every aspiring engineer who dreams in code and logic.

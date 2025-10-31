@@ -1,0 +1,631 @@
+Complete, step-by-step lab manual — Everything in detail for LibreOffice Writer, Impress, Base and Calc
+
+A measured, traditional guide — plain, precise, and ceremonious. I give exact menu paths, UI actions, sample content/files, SQL, formulas, and the exact sequence of clicks/entries you will use in the LibreOffice desktop suite (Writer, Impress, Base, Calc). Follow each numbered step in order; filenames and sample data are provided so you can copy & paste.
+
+1 — Resume in LibreOffice Writer (detailed)
+
+Goal: a one-page résumé with personal details, photo, qualifications, hobbies, technologies learnt. Save as .odt and export as PDF.
+
+Files to create: Aryan_Resume.odt and exported Aryan_Resume.pdf. Put your photo file photo_aryan.jpg in a folder (e.g., C:\Users\Aryan\Documents\ResumeAssets\photo_aryan.jpg).
+
+Step-by-step (exact UI & keystrokes)
+
+Open Writer
+
+Start → LibreOffice → Writer.
+
+New document & page setup
+
+Format → Page Style… → Tab Page:
+
+Format: A4, Orientation: Portrait.
+
+Margins: Top 18 mm, Bottom 18 mm, Left 20 mm, Right 20 mm.
+
+Click OK.
+
+Set default font
+
+Tools → Options → LibreOffice Writer → Basic Fonts (Western):
+
+Serif: Times New Roman (or Times), Size: 11.
+
+Click OK.
+
+Header (Name & Title)
+
+Insert the name as a heading:
+
+Click top of page, type your full name in UPPERCASE — e.g., ARYAN SHAH.
+
+Select text → Format toolbar: Font size 18 pt, Style Bold, Alignment Center.
+
+Below that, add designation (italic): Information Technology Engineer — Thadomal Shahani Engineering College → set size 11–12 pt, Alignment Center.
+
+Insert horizontal rule
+
+Insert → Horizontal Rule (or Insert → Frame with borderless line). This creates a clean separation.
+
+Two-column layout for photo + personal info
+
+Table → Insert → Table… → Columns 2, Rows 1, AutoFormat: none → Click OK.
+
+Click inside left cell:
+
+Insert → Image → From File… → browse to C:\Users\Aryan\Documents\ResumeAssets\photo_aryan.jpg → Insert.
+
+Select image → right-click → Properties → Type: set width 85 px (or 2.5 cm) ; Position: Center.
+
+Right cell — add Personal Details (sample):
+
+Aryan Shah
+Address: [Your address line 1], [City], [PIN]
+Mobile: +91 9XXXXXXXXX
+Email: aryan@example.com
+LinkedIn: linkedin.com/in/aryanshah
+
+
+Use bullets: Format → Bullets and Numbering if preferred.
+
+Font size 10–11 pt.
+
+Section: Objective
+
+Type heading OBJECTIVE → Format: Bold, Uppercase, 12 pt.
+
+Under heading, one condensed sentence:
+
+To secure an entry-level role in software engineering to apply core programming skills in C and Python, while contributing to product delivery and team leadership.
+
+
+Section: Education (table for neatness)
+
+Insert → Table… → Columns 4, Rows 3.
+
+Header row: Qualification | Institute | Year | Percentage/CGPA.
+
+Sample row:
+
+B.E. (Information Technology) | Thadomal Shahani Engineering College | 2025–2029 | In progress
+HSC (Science) | [Your Jr College] | 2024 | 85%
+SSC | [School] | 2022 | 90%
+
+
+Select first row → Table → Table Properties → Row → check Repeat heading if long.
+
+Section: Technical Skills (bulleted)
+
+Heading: TECHNICAL SKILLS.
+
+Use bullet list:
+
+• Programming: C, C++
+• Web: HTML, CSS, JavaScript (basic)
+• Tools: Git, VS Code, Blender (basic)
+• Databases: SQLite, LibreOffice Base
+
+
+Section: Projects / College Activities
+
+Heading: PROJECTS & ACTIVITIES.
+
+Two bullets with short descriptions — include links if hosted (GitHub).
+
+Section: Hobbies
+
+Heading: HOBBIES.
+
+Bullets: Video editing, content creation, reading technical blogs.
+
+Formatting polish
+
+Use consistent spacing: Format → Paragraph → Indents & Spacing — set Before paragraph: 0.05 cm, After paragraph: 0.05 cm.
+
+Use subtle bold / italics for roles.
+
+Save
+
+File → Save As… → Navigate to C:\Users\Aryan\Documents\ → Filename: Aryan_Resume.odt → Save.
+
+Export to PDF
+
+File → Export As → Export as PDF… → Use defaults (Export bookmarks unchecked) → Click Export → Choose Aryan_Resume.pdf → Save.
+
+2 — Resume as LibreOffice Impress Presentation (detailed)
+
+Goal: A 5-slide Impress presentation with photo and sections each on separate slides. File Aryan_Resume_Presenter.odp.
+
+Exact steps
+
+Open Impress
+
+Start → LibreOffice → Impress → Choose “Blank Presentation” → Click Create.
+
+Master slide & theme
+
+Slide → Slide Design → Choose a clean template (e.g., “Simple”).
+
+Format → Page → Size keep default On-screen 16:9 or change to 4:3 as per lab requirements.
+
+Slide 1 — Title
+
+Default Title Slide layout:
+
+Title: ARYAN SHAH (Font 36, Bold).
+
+Subtitle: Information Technology Engineer — Thadomal Shahani Engineering College (18).
+
+Insert photo: Insert → Image → From File… → choose photo_aryan.jpg → resize and place lower right using drag handles.
+
+Slide 2 — Personal Details
+
+Slide → New Slide → choose “Title and Content”.
+
+Title: Personal Details.
+
+Content box: insert bulleted points:
+
+Name: Aryan Shah
+
+Mobile: +91 9XXXXXXXXX
+
+Email: aryan@example.com
+
+Address: [City, State]
+
+Slide 3 — Qualifications
+
+New Slide → Title: Education.
+
+Insert a table: Insert → Table → 3 columns × 3 rows:
+
+Populate rows per earlier Writer table.
+
+Slide 4 — Technologies
+
+New Slide → Title: Technologies Learnt.
+
+Use Insert → Image to add small icons (optional), and bullet list of technologies (C, C++, HTML, CSS, Git, Blender, LibreOffice).
+
+Slide 5 — Hobbies & Interests
+
+New Slide → Title: Hobbies & Interests.
+
+List hobbies and a one-line note on extracurricular activity or club.
+
+Transitions & Animations (optional)
+
+Slide → Slide Transition → choose Fade.
+
+Slide → Custom Animation for each content object (Entrance → Fade In).
+
+Save
+
+File → Save As… → Aryan_Resume_Presentation.odp.
+
+Export as PDF / PPTX
+
+File → Export or File → Save As… choose format .pdf or Microsoft PowerPoint 2007–365 (.pptx).
+
+3 — LibreOffice Base Books Database (complete & exact)
+
+Goal: Create BooksDatabase.odb with table Books, forms, and queries (insert, update, aggregate, min/max, select by author). I provide both UI steps and SQL statements.
+
+Prepare
+
+File: BooksDatabase.odb
+
+Create the DB (embedded HSQLDB — default)
+
+Open Base
+
+Start → LibreOffice → Base.
+
+Choose Create a new database → Next → Default Yes (register) → Finish.
+
+Save file as C:\Users\Aryan\Documents\BooksDatabase.odb.
+
+Create Table via Table Design (UI)
+
+Tables panel → Create Table in Design View.
+
+Define fields exactly:
+
+Field Name	Field Type	Field Properties
+BookID	Integer	Check Primary key (icon), AutoValue: check AutoValue (so it increments)
+BookName	Text [VARCHAR]	Field size 255
+Author	Text [VARCHAR]	Field size 255
+Quantity	Integer	Default 0
+Price	Decimal	Precision 10, Scale 2
+
+Save table: Table → Save → Name: Books.
+
+Close design dialog.
+
+Add sample records (UI)
+
+Double-click the Books table → Click View Data → Use New Record (green plus) to add entries.
+
+Sample records:
+
+BookName: C Programming | Author: Dennis Ritchie | Quantity: 10 | Price: 450.00
+
+BookName: Python Basics | Author: Guido van Rossum | Quantity: 5 | Price: 600.00
+
+BookName: Data Structures | Author: Mark Allen | Quantity: 8 | Price: 550.00
+
+Queries — exact SQL and UI steps
+
+Open Queries → Create Query in SQL View… → paste SQL → Run (green ▶).
+
+a) Add a new book (INSERT)
+
+INSERT INTO "Books" ("BookName","Author","Quantity","Price")
+VALUES ('Java Made Easy','James Gosling',7,500.00);
+
+
+Run → Confirm success.
+
+b) Update the price of a book (UPDATE)
+
+UPDATE "Books" SET "Price" = 650.00 WHERE "BookName" = 'Python Basics';
+
+
+Run → Check Books data to see new price.
+
+c) Display total value of inventory (SUM of Quantity * Price)
+
+SELECT SUM("Quantity" * "Price") AS "Total_Value" FROM "Books";
+
+
+Run → Output: a single numeric value, total rupee value.
+
+d) Display book details with lowest and highest price
+
+SELECT * FROM "Books" WHERE "Price" = (SELECT MIN("Price") FROM "Books");
+SELECT * FROM "Books" WHERE "Price" = (SELECT MAX("Price") FROM "Books");
+
+
+Run each query separately.
+
+e) Display all book details for a given author
+Replace 'Dennis Ritchie' with any author:
+
+SELECT * FROM "Books" WHERE "Author" = 'Dennis Ritchie';
+
+Create a Form (UI) to add/update books
+
+Forms → Use Wizard to Create Form.
+
+Select Table: Books → choose BookName, Author, Quantity, Price → Next.
+
+Choose layout (Columnar) → Next → Name the form BooksForm → Finish.
+
+Open BooksForm from Forms list — can add/edit records and changes reflect in table.
+
+4 — LibreOffice Base Grocery Database (complete & exact)
+
+File: GroceryDatabase.odb — table Grocery.
+
+Table design (same pattern)
+
+Fields:
+
+FieldName	Type	Properties
+ItemID	Integer	Primary key, AutoValue
+ItemName	Text	255
+Category	Text	100
+Quantity	Integer	Default 0
+Price	Decimal	Precision 10, Scale 2
+
+Add sample rows via table view:
+
+Rice | Grains | 20 | 60.00
+
+Sugar | Essentials | 10 | 45.00
+
+Oil | Cooking | 15 | 120.00
+
+Queries (SQL View in Queries)
+
+a) Insert new item
+
+INSERT INTO "Grocery" ("ItemName","Category","Quantity","Price")
+VALUES ('Salt','Essentials',25,20.00);
+
+
+b) Update price of an item
+
+UPDATE "Grocery" SET "Price" = 130.00 WHERE "ItemName" = 'Oil';
+
+
+c) Total inventory value
+
+SELECT SUM("Quantity" * "Price") AS "Total_Value" FROM "Grocery";
+
+
+d) Lowest and highest priced items
+
+SELECT * FROM "Grocery" WHERE "Price" = (SELECT MIN("Price") FROM "Grocery");
+SELECT * FROM "Grocery" WHERE "Price" = (SELECT MAX("Price") FROM "Grocery");
+
+
+e) Items by category (e.g., Essentials)
+
+SELECT * FROM "Grocery" WHERE "Category" = 'Essentials';
+
+Create Form
+
+Forms → Wizard → choose Grocery table fields → columnar layout → name GroceryForm.
+
+5 — Report Card using LibreOffice Calc (detailed: formulas & layout)
+
+Goal: A printable mark sheet showing institution name, course, subject names, marks, pass/fail, and remarks. Save ReportCard.ods.
+
+Setup spreadsheet
+
+Open Calc
+
+Start → LibreOffice → Calc.
+
+Header: Institution & Course
+
+In A1: INSTITUTION: Thadomal Shahani Engineering College → merge A1:G1: select A1:G1 → Format → Merge Cells → Merge and Center Cells.
+
+A2: COURSE: B.E. Information Technology → merge A2:G2.
+
+Column headings (start row 4)
+
+Row 4: Student Name | Roll No | Subject | Marks Obtained | Max Marks | Percentage | Result | Remarks.
+
+Format headings bold.
+
+Sample entry row (row 5)
+
+Student: Rahul Mehta | Roll IT-01 | Subject Mathematics | Marks 78 | Max 100.
+
+Formulas (cell references example)
+
+Percentage in cell F5:
+
+=IF(E5>0, (D5/E5)*100, 0)
+
+
+(D = Marks Obtained, E = Max Marks)
+
+Result in G5:
+
+=IF(F5>=40,"Pass","Fail")
+
+
+Remarks in H5:
+
+=IF(F5>=75,"Excellent",IF(F5>=60,"Good",IF(F5>=40,"Satisfactory","Needs Improvement")))
+
+
+Copy formula down
+
+Drag fill handle from F5, G5, H5 down the column for additional students.
+
+Total / Grand totals (if multiple subjects per student)
+
+If one row per subject per student, use =SUMIFS(D:D,A:A,"Rahul Mehta") to sum marks for Rahul.
+
+If one row per student with multiple subject columns, use =SUM(D5:H5) per row.
+
+Formatting
+
+Percentage column: Format → Cells → Number → Percentage with 2 decimal places.
+
+Conditional formatting: Format → Conditional → Condition → For Result = "Fail" set red fill.
+
+Save
+
+File → Save As → ReportCard.ods.
+
+6 — OST Marklist of 20 Students in LibreOffice Calc (complete & explicit)
+
+Goal: A marklist for 20 students with categories Attendance, Internal, Presentation, Lab, Project (each max 10). Show totals, averages, highlight <30% in any category, display distributions (graphs), and a pie chart for categories.
+
+File: OST_Marklist.ods.
+
+Full layout (columns and sample data)
+
+Columns (A→K):
+
+A: RollNo
+
+B: StudentName
+
+C: Attendance (Max 10)
+
+D: Internal (Max 10)
+
+E: Presentation (Max 10)
+
+F: Lab (Max 10)
+
+G: Project (Max 10)
+
+H: Total (out of 50)
+
+I: Average (per category)
+
+J: Percentage
+
+K: Remarks
+
+Enter 20 sample students and their marks
+
+(You may copy these exact rows into your sheet.)
+
+RollNo,StudentName,C,D,E,F,G
+OST01,Aryan Shah,9,8,7,10,9
+OST02,Rahul Mehta,8,7,6,8,7
+OST03,Nisha Patel,10,9,9,10,10
+OST04,Sameer Khan,6,5,4,6,5
+OST05,Deepa Rao,9,8,8,9,9
+OST06,Varun Joshi,7,6,5,7,6
+OST07,Shruti Iyer,8,9,8,9,8
+OST08,Manish Kumar,5,4,3,5,4
+OST09,Neha Desai,10,10,9,10,10
+OST10,Vikram Singh,6,7,6,6,5
+OST11,Priya Nair,9,9,8,9,9
+OST12,Rohit Verma,8,7,6,8,7
+OST13,Sonia Bhat,7,8,7,8,7
+OST14,Aditya Shah,5,5,4,5,5
+OST15,Meera Kulkarni,10,9,10,10,10
+OST16,Siddharth Rao,6,5,5,6,5
+OST17,Alok Gupta,8,7,6,7,7
+OST18,Tanvi Joshi,9,8,9,9,8
+OST19,Karan Patel,4,3,2,4,3
+OST20,Riya Sen,10,10,9,10,10
+
+
+(Enter these as rows under headers in A2:G21.)
+
+Exact formulas (row 2 example; paste then fill down)
+
+Assume first student is in row 2 (headers in row 1).
+
+Total (H2):
+
+=SUM(C2:G2)
+
+
+Average (I2):
+
+=AVERAGE(C2:G2)
+
+
+Percentage (J2) (out of 50 total marks):
+
+= (H2/50)*100
+
+
+or:
+
+=H2/50
+
+
+formatted as Percentage with 2 decimals.
+
+Remarks (K2):
+
+=IF(J2>=75,"Excellent",IF(J2>=60,"Good",IF(J2>=40,"Pass","Fail")))
+
+
+Copy H2:K2 and paste fill down to row 21.
+
+Example calculation for OST01 (digit-by-digit check):
+
+Aryan Shah: marks 9,8,7,10,9
+
+Total H2 = 9 + 8 + 7 + 10 + 9 = 43
+
+Percentage J2 = (43/50)*100 = 86.00%
+
+Remarks K2 = Excellent (since >=75%)
+
+(You can verify other rows similarly.)
+
+a) Total and average marks in each category
+
+Category Totals (row 22): place labels in row 22:
+
+C22: =SUM(C2:C21) (Total Attendance)
+
+D22: =SUM(D2:D21) (Total Internal)
+
+E22: =SUM(E2:E21) (Total Presentation)
+
+F22: =SUM(F2:F21) (Total Lab)
+
+G22: =SUM(G2:G21) (Total Project)
+
+Category Averages (row 23):
+
+C23: =AVERAGE(C2:C21) etc.
+
+b) Percentage of marks obtained by each student
+
+Already in J column formula.
+
+c) Highlight students obtaining less than 30% marks in any category
+
+Exact conditional formatting steps (Attendance as example; repeat for other categories or apply to whole range):
+
+Select range C2:G21.
+
+Format → Conditional → Condition…:
+
+Condition 1: Cell value is < 3 (since 3/10 = 30%) — this checks for <30% of 10 marks.
+
+Apply style: New Style… → Name: LowMark → Background: Light Red fill → OK.
+
+Click OK to apply.
+
+Any cell in C2:G21 less than 3 will show red background.
+
+d) Display distribution of marks in any two categories using a graph
+
+Example: Attendance (C) vs Presentation (E).
+
+Select range of data for chart:
+
+Select columns: C1:C21 and E1:E21 (use Ctrl to multi-select).
+
+Insert → Chart.
+
+In Chart Wizard: Choose Column or Bar Chart (Clustered Column).
+
+Data Series in Rows/Columns: If wrongly oriented, adjust Data Range tab.
+
+Finish.
+
+The chart appears — right-click → Properties to change title Attendance vs Presentation Distribution.
+
+e) Pie chart showing performance of different categories by all students
+
+Goal: visualize the proportion of total marks per category.
+
+Use the category totals row (C22:G22).
+
+Select C22:G22 and the labels C1:G1.
+
+Insert → Chart → Choose Pie Chart → Finish.
+
+Title: Overall Performance by Category (Total Marks).
+
+Save
+
+File → Save As → OST_Marklist.ods.
+
+Extras — Tips, file naming, submission checklist
+Recommended file structure on disk
+C:\Users\Aryan\Documents\LabSubmission\
+  ├─ Writer\Aryan_Resume.odt
+  ├─ Impress\Aryan_Resume_Presentation.odp
+  ├─ Base\BooksDatabase.odb
+  ├─ Base\GroceryDatabase.odb
+  ├─ Calc\ReportCard.ods
+  └─ Calc\OST_Marklist.ods
+  └─ ResumeAssets\photo_aryan.jpg
+
+Export & Print
+
+Writer & Calc: File → Export As → PDF for submission — choose Lossless or default.
+
+Impress: File → Export → PDF → in Options check Export slides as PDF.
+
+Advisory & best practices
+
+Always Save frequently (Ctrl+S) and keep backup .ods/.odt files.
+
+For Base: use embedded HSQLDB for lab work — it stores everything in the .odb file.
+
+When running SQL in Base, enclose table/field names in double quotes if case or spacing exists (I used "Books" style).
+
+When creating forms/reports in Base, test queries first in Queries then build forms referencing those queries.
+
+For Calc charts: verify data orientation (rows vs columns) in Chart Wizard Data Range tab.
